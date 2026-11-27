@@ -178,11 +178,30 @@
 <script>
   (function(){
     var btn=document.getElementById('pokeBtn'), out=document.getElementById('reply'), n=0;
+    var msgs=['手不要痒 叫你不要点就不要点 不听话 点什么点','你又点？','还在点？','可以不要点了吗？','💩💩💩'];
+    function poop(){
+      var r=btn.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+      var reach=Math.max(innerWidth,innerHeight)*0.7;
+      for(var i=0;i<70;i++){
+        var s=document.createElement('span'); s.textContent='💩';
+        s.style.cssText='position:fixed;left:'+cx+'px;top:'+cy+'px;font-size:'+(18+Math.random()*34)+'px;pointer-events:none;z-index:999;';
+        document.body.appendChild(s);
+        var a=Math.random()*Math.PI*2, d=120+Math.random()*reach;
+        var dx=Math.cos(a)*d, dy=Math.sin(a)*d-140, rot=Math.random()*720-360;
+        var anim=s.animate([
+          {transform:'translate(-50%,-50%) scale(.2) rotate(0deg)',opacity:1},
+          {transform:'translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px)) scale(1) rotate('+rot+'deg)',opacity:1,offset:.55},
+          {transform:'translate(calc(-50% + '+dx+'px),calc(-50% + '+(dy+300)+'px)) scale(.9) rotate('+(rot*1.6)+'deg)',opacity:0}
+        ],{duration:1700+Math.random()*1000,easing:'cubic-bezier(.15,.75,.35,1)'});
+        anim.onfinish=(function(el){return function(){el.remove();};})(s);
+      }
+    }
     btn.addEventListener('click',function(){
       n++;
-      out.textContent = n===1 ? '手不要痒 点什么点' : '你又点？';
+      out.textContent = msgs[Math.min(n,msgs.length)-1];
       out.classList.remove('pop'); void out.offsetWidth; out.classList.add('pop');
       if(n>1){ btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake'); }
+      if(n>=5){ poop(); }
     });
   })();
 </script>
