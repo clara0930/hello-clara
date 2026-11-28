@@ -87,7 +87,7 @@
   .arena{position:relative;height:300px;max-width:760px;margin:18px auto 0;border:4px dashed var(--ink);border-radius:26px;background:rgba(255,255,255,.55)}
   #redBtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-3deg);font:700 1.2rem Fredoka,"ZCOOL KuaiLe",sans-serif;
     background:#e8262d;color:#ffe14d;text-shadow:2px 2px 0 var(--ink);border:4px solid var(--ink);padding:14px 28px;border-radius:16px;cursor:pointer;
-    box-shadow:6px 6px 0 var(--ink);transition:left .28s cubic-bezier(.3,1.5,.5,1),top .28s cubic-bezier(.3,1.5,.5,1);white-space:nowrap}
+    box-shadow:6px 6px 0 var(--ink);transition:left .1s cubic-bezier(.2,1.4,.5,1),top .1s cubic-bezier(.2,1.4,.5,1);white-space:nowrap}
   #redMsg{margin-top:20px;font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:1.3rem;min-height:1.6em}
 
   footer{padding:36px 0;text-align:center;font-family:"ZCOOL KuaiLe",sans-serif;font-size:1rem}
@@ -334,7 +334,7 @@
       var arena=document.getElementById('arena'), rb=document.getElementById('redBtn'), msg=document.getElementById('redMsg'), runs=0, caught=false, last=0;
       var taunts=['抓到就是你的 💰','哎呀 差一点 😜','太慢啦～','红包长脚了 🦵','你追不到我 略略略 😛','卡拉的钱不是那么好拿的 💸','放弃吧 哈哈哈'];
       function flee(){
-        if(caught) return; var now=Date.now(); if(now-last<320) return; last=now;
+        if(caught) return; var now=Date.now(); if(now-last<90) return; last=now;
         var aw=arena.clientWidth, ah=arena.clientHeight, bw=rb.offsetWidth, bh=rb.offsetHeight;
         var x=bw/2+10+Math.random()*(aw-bw-20), y=bh/2+10+Math.random()*(ah-bh-20);
         rb.style.left=x+'px'; rb.style.top=y+'px';
@@ -343,7 +343,7 @@
       }
       arena.addEventListener('pointermove',function(e){
         var r=rb.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
-        if(Math.abs(e.clientX-cx)<r.width/2+40 && Math.abs(e.clientY-cy)<r.height/2+40) flee();
+        if(Math.abs(e.clientX-cx)<r.width/2+80 && Math.abs(e.clientY-cy)<r.height/2+70) flee();
       });
       rb.addEventListener('touchstart',function(e){ if(runs<6){ e.preventDefault(); flee(); } },{passive:false});
       rb.addEventListener('click',function(){
